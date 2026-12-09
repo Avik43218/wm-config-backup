@@ -39,13 +39,13 @@ layout {
 
     focus-ring {
         on
-        width 3
-	active-color "#ff8c0050"
-        inactive-color "#ff8c0070"
+        width 1 
+	active-color "#e8003640"
+        inactive-color "#e8003670"
     }
 
     border {
-        on
+        off
         width 1
         active-color "#ff8c0020"
         inactive-color "#ff8c0020"
@@ -57,7 +57,7 @@ layout {
 	on
         softness 20
         spread 3
-        offset x=0 y=4
+        offset x=2 y=4
         color "#000000aa"
     }
 
@@ -97,7 +97,9 @@ spawn-at-startup "noctalia"
 
 spawn-at-startup "dbus-update-activation-environment" "--systemd" "WAYLAND_DISPLAY" "XDG_CURRENT_DESKTOP"
 
-spawn-at-startup "/home/ghost/.local/bin/switch-wallpaper-niri.sh"
+// spawn-at-startup "/home/ghost/.local/bin/switch-wallpaper-niri.sh"
+
+// spawn-at-startup "wlsunset" "-o" "eDP-1" "-T" "6500" "-t" "6500" "-g" "0.85"
 
 // Change path of screenshots saving
 screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
@@ -176,14 +178,15 @@ binds {
     // Mod+Space hotkey-overlay-title="Run Application Launcher" { spawn "rofi" "-show" "drun" "-theme" "~/.config/rofi/theme.rasi"; }
     Mod+Space hotkey-overlay-title="Run Launcher" { spawn-sh "noctalia msg panel-toggle launcher"; }
     Mod+Period hotkey-overlay-title="Search Emojis" { spawn-sh "noctalia msg panel-toggle launcher /emo "; }
-    Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
+    Mod+Semicolon hotkey-overlay-title="Search Math Symbols" { spawn-sh "noctalia msg panel-toggle launcher /sym "; }
+    // Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
 
     Super+Alt+S allow-when-locked=true hotkey-overlay-title=null { spawn-sh "pkill orca || exec orca"; }
 
     XF86Launch2 { spawn "flatpak" "run" "com.spotify.Client" "--ozone-platform=wayland"; }
 
-    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+ -l 1.0"; }
-    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-"; }
+    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+ -l 1.0"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-"; }
     XF86AudioMute        allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
     XF86AudioMicMute     allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
 
@@ -205,8 +208,8 @@ binds {
     Mod+L     { focus-column-right; }
 
     Mod+Ctrl+H     { move-column-left; }
-    Mod+Ctrl+J     { move-window-down; }
-    Mod+Ctrl+K     { move-window-up; }
+    // Mod+Ctrl+J     { move-window-down; }
+    // Mod+Ctrl+K     { move-window-up; }
     Mod+Ctrl+L     { move-column-right; }
 
 
@@ -216,8 +219,8 @@ binds {
     Mod+Ctrl+End  { move-column-to-last; }
 
     Mod+Shift+H     { focus-monitor-left; }
-    Mod+Shift+J     { focus-monitor-down; }
-    Mod+Shift+K     { focus-monitor-up; }
+    // Mod+Shift+J     { focus-monitor-down; }
+    // Mod+Shift+K     { focus-monitor-up; }
     Mod+Shift+L     { focus-monitor-right; }
 
     Mod+Shift+Ctrl+H     { move-column-to-monitor-left; }
@@ -228,10 +231,8 @@ binds {
 
     Ctrl+1		{ focus-workspace-up; }
     Ctrl+2		{ focus-workspace-down; }
-    Mod+Shift+2		{ move-column-to-workspace-down; }
-    Mod+Shift+1		{ move-column-to-workspace-up; }
-    Mod+Ctrl+U		{ move-column-to-workspace-down; }
-    Mod+Ctrl+I		{ move-column-to-workspace-up; }
+    Mod+Shift+K		{ move-column-to-workspace-down; }
+    Mod+Shift+J		{ move-column-to-workspace-up; }
 
 
     Mod+Shift+Page_Down { move-workspace-down; }
@@ -314,16 +315,15 @@ binds {
     Mod+Shift+P { power-off-monitors; }
     Mod+Alt+R { spawn "/home/noclue/record.sh"; }
 
-    Alt+V { spawn "glava" "-m" "ncs"; }
-    Mod+Alt+V { spawn "killall" "glava"; }
+    Mod+Alt+V { spawn "noctalia" "msg" "plugin" "tausif/ncs-visualizer:service" "all" "toggle"; }
 
     Alt+L { spawn "python3" "/home/ghost/.local/bin/lyrics.py" ">" "/dev/null" "2>&1" "&"; }
     Mod+Alt+L { spawn "pkill" "-f" "'python3 lyrics.py'"; }
 
     Mod+Shift+D { spawn "kdocker" "-t"; }
 
-    Alt+B { spawn "/home/ghost/.local/bin/on-battery-niri.sh"; }
-    Alt+P { spawn "/home/ghost/.local/bin/on-power-niri.sh"; }
+    // Alt+B { spawn "/home/ghost/.local/bin/on-battery-niri.sh"; }
+    // Alt+P { spawn "/home/ghost/.local/bin/on-power-niri.sh"; }
 
 }
 
